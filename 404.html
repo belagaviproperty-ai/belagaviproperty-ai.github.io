@@ -7,9 +7,10 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <meta name="description" content="Belagavi Property - Powered by Velloxis Labs">
 
-  <!-- iOS meta tags & icons -->
+  <!-- iOS / iPadOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -50,6 +51,7 @@
       z-index: 9999;
       transition: opacity 0.4s ease;
       text-align: center;
+      padding: 20px;
     }
     .fallback-title {
       font-size: 20px;
@@ -61,11 +63,11 @@
     .fallback-subtitle {
       font-size: 13px;
       color: #94A3B8;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
     .spinner {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border: 3px solid rgba(212, 175, 55, 0.25);
       border-top-color: #D4AF37;
       border-radius: 50%;
@@ -73,17 +75,45 @@
       margin-bottom: 18px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .apk-pill {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 10px 18px;
+    .pill-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      width: 100%;
+      max-width: 300px;
+    }
+    .apk-pill, .ios-pill {
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 16px;
       border-radius: 999px;
-      background: #0B1F4D;
-      color: #D99B26;
-      border: 1.5px solid #D99B26;
       font-size: 13px;
       font-weight: 700;
       text-decoration: none;
+    }
+    .apk-pill {
+      background: #0B1F4D;
+      color: #D99B26;
+      border: 1.5px solid #D99B26;
+    }
+    .ios-pill {
+      background: rgba(217, 155, 38, 0.14);
+      color: #FDF3D7;
+      border: 1.5px solid #D99B26;
+    }
+    #ios-guide-hint {
+      display: none;
+      margin-top: 12px;
+      max-width: 320px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(217, 155, 38, 0.5);
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #E2E8F0;
     }
     flutter-view, flt-glass-pane {
       width: 100% !important;
@@ -96,6 +126,30 @@
   </style>
 
   <script>
+    // Reliable OS Detection including iPadOS Safari (which reports "Macintosh" in UA)
+    window.belagaviIsIpadOrIos = function() {
+      try {
+        var ua = navigator.userAgent || '';
+        var isIosUa = /iPad|iPhone|iPod/i.test(ua);
+        var isIpadOs = (navigator.platform === 'MacIntel' || /Macintosh/i.test(ua)) && (navigator.maxTouchPoints || 0) > 1;
+        return Boolean(isIosUa || isIpadOs);
+      } catch (_) {
+        return false;
+      }
+    };
+    window.belagaviIsAndroid = function() {
+      try {
+        return /Android/i.test(navigator.userAgent || '');
+      } catch (_) {
+        return false;
+      }
+    };
+
+    function showIosGuide() {
+      var el = document.getElementById('ios-guide-hint');
+      if (el) el.style.display = 'block';
+    }
+
     // Capture PWA beforeinstallprompt for Windows/macOS/Android Chrome/Edge 1-click install
     window._belagaviDeferredPrompt = null;
     window.addEventListener('beforeinstallprompt', function(e) {
@@ -170,6 +224,9 @@
     });
 
     document.addEventListener('DOMContentLoaded', function() {
+      if (window.belagaviIsIpadOrIos()) {
+        showIosGuide();
+      }
       observer.observe(document.body, { childList: true, subtree: true });
       if (document.querySelector('flutter-view') || document.querySelector('flt-glass-pane')) {
         removeFallback();
@@ -184,11 +241,18 @@
     <div class="fallback-title">BELAGAVI PROPERTY</div>
     <div class="fallback-subtitle">Powered by Velloxis Labs • Loading Platform...</div>
     <div class="spinner"></div>
-    <a class="apk-pill" href="downloads/belagavi-property-release.apk" download="Belagavi-Property-v1-release.apk">⬇ Download Android App (APK)</a>
+    <div class="pill-row">
+      <a class="apk-pill" href="downloads/belagavi-property-release.apk" download="belagavi-property-release.apk">⬇ Download Android App (APK)</a>
+      <a class="ios-pill" href="downloads/BelagaviProperty.mobileconfig" download="BelagaviProperty.mobileconfig" onclick="showIosGuide()"> Install on iPhone / iPad</a>
+    </div>
+    <div id="ios-guide-hint">
+      <strong>iPhone / iPad Install (2 Taps):</strong><br/>
+      Tap <strong>Allow</strong> → Open <strong>Settings → Profile Downloaded → Install</strong>, or tap Safari <strong>Share → Add to Home Screen</strong>.
+    </div>
   </div>
 
   <div id="recaptcha-container"></div>
 
-  <script src="flutter_bootstrap.js?v=20261206e" async></script>
+  <script src="flutter_bootstrap.js?v=20261206f" async></script>
 </body>
 </html>

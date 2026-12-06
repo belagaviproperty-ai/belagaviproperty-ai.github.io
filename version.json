@@ -1,9 +1,9 @@
 {
   "app_name": "belagavi_property",
   "package_name": "belagavi_property",
-  "version": "1.0.59",
-  "buildNumber": 59,
-  "build_number": "59",
+  "version": "1.0.60",
+  "buildNumber": 60,
+  "build_number": "60",
   "apkUrl": "https://belagaviproperty-ai.github.io/downloads/belagavi-property-release.apk",
-  "releaseNotes": "Live public feed visibility fix, Tilakwadi/Belagavi location correction, structured category tabs on Home, Mobile OTP & Apple ID login."
+  "releaseNotes": "Instant Explore Now entry, direct Android APK & iPhone/iPad install buttons, iPadOS Safari detection fix, and enterprise 99acres pagination."
 }
