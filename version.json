@@ -1,9 +1,9 @@
 {
   "app_name": "belagavi_property",
   "package_name": "belagavi_property",
-  "version": "1.0.60",
-  "buildNumber": 60,
-  "build_number": "60",
+  "version": "1.0.61",
+  "buildNumber": 61,
+  "build_number": "61",
   "apkUrl": "https://belagaviproperty-ai.github.io/downloads/belagavi-property-release.apk",
-  "releaseNotes": "Instant Explore Now entry, direct Android APK & iPhone/iPad install buttons, iPadOS Safari detection fix, and enterprise 99acres pagination."
+  "releaseNotes": "Instant self-device Home Feed refresh after posting, Belagavi default search location, and on-device zero-cost photo verification (phone/WhatsApp OCR block, quality guard, category mismatch check)."
 }
