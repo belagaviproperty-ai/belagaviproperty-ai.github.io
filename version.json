@@ -1,1 +1,9 @@
-{"app_name":"belagavi_property","version":"1.0.57","build_number":"57","package_name":"belagavi_property"}
+{
+  "app_name": "belagavi_property",
+  "package_name": "belagavi_property",
+  "version": "1.0.58",
+  "buildNumber": 58,
+  "build_number": "58",
+  "apkUrl": "https://belagaviproperty-ai.github.io/downloads/belagavi-property-release.apk",
+  "releaseNotes": "Mobile OTP & Apple ID login, instant property publishing, automatic 6-digit Pincode fill, and iOS 1-tap install."
+}

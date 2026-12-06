@@ -11,9 +11,12 @@
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Belagavi Property">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
+  <link rel="apple-touch-icon" sizes="192x192" href="icons/Icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="icons/Icon-512.png">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="favicon.png"/>
@@ -93,6 +96,27 @@
   </style>
 
   <script>
+    // Capture PWA beforeinstallprompt for Windows/macOS/Android Chrome/Edge 1-click install
+    window._belagaviDeferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      window._belagaviDeferredPrompt = e;
+    });
+    window.belagaviCanPromptPwaInstall = function() {
+      return Boolean(window._belagaviDeferredPrompt);
+    };
+    window.belagaviTriggerPwaInstall = async function() {
+      if (!window._belagaviDeferredPrompt) return false;
+      try {
+        window._belagaviDeferredPrompt.prompt();
+        await window._belagaviDeferredPrompt.userChoice;
+        window._belagaviDeferredPrompt = null;
+        return true;
+      } catch (_) {
+        return false;
+      }
+    };
+
     // Global Web Diagnostic Script
     window.addEventListener('error', function(e) {
       console.error('[BelagaviWebError]', e.message, e.filename, e.lineno);
@@ -163,6 +187,8 @@
     <a class="apk-pill" href="downloads/belagavi-property-release.apk" download="Belagavi-Property-v1-release.apk">⬇ Download Android App (APK)</a>
   </div>
 
-  <script src="flutter_bootstrap.js?v=20261206c" async></script>
+  <div id="recaptcha-container"></div>
+
+  <script src="flutter_bootstrap.js?v=20261206e" async></script>
 </body>
 </html>
